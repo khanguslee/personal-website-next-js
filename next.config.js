@@ -23,7 +23,8 @@ const csp = {
 };
 
 if (isDev) {
-  // React Refresh needs eval, and dev Analytics loads from va.vercel-scripts.com.
+  // React Refresh needs eval, and dev Analytics and Speed Insights load from
+  // va.vercel-scripts.com.
   csp['script-src'].push("'unsafe-eval'", 'https://va.vercel-scripts.com');
   csp['connect-src'].push('ws:');
 }
