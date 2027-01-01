@@ -6,7 +6,12 @@ const csp = {
   'default-src': ["'self'"],
   // 'unsafe-inline': Next.js emits inline scripts and styles, and a static page
   // has no per-request nonce to allow them with.
-  'script-src': ["'self'", "'unsafe-inline'"],
+  // static.cloudflareinsights.com: Cloudflare injects its Web Analytics script.
+  'script-src': [
+    "'self'",
+    "'unsafe-inline'",
+    'https://static.cloudflareinsights.com',
+  ],
   'style-src': ["'self'", "'unsafe-inline'"],
   'img-src': ["'self'", 'data:'],
   'font-src': ["'self'"],
