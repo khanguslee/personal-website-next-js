@@ -15,10 +15,10 @@ updates:
         applies-to: security-updates
         patterns: ['*']
         update-types: ['minor', 'patch']
-    # Major upgrades are being done by hand in #21 and #26. Remove this block
-    # once both are merged. It does not affect security updates.
+    # The plugins used by eslint-config-next do not support ESLint 10 yet.
+    # Remove this block once they do. It does not affect security updates.
     ignore:
-      - dependency-name: '*'
+      - dependency-name: 'eslint'
         update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'github-actions'
