@@ -14,6 +14,7 @@ export default function Home() {
           content="Angus Lee is an experienced software engineer dedicated to developing innovative solutions that positively impact people's lives. With a passion for problem-solving, he leverages his expertise in programming to create effective and efficient software that addresses real-world challenges. Visit his website to learn more about his skills and experience."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="canonical" href="https://khanguslee.dev" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
