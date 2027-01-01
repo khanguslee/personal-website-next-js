@@ -15,10 +15,16 @@ updates:
         applies-to: security-updates
         patterns: ['*']
         update-types: ['minor', 'patch']
-    # Major upgrades are being done by hand in #21 and #26. Remove this block
-    # once both are merged. It does not affect security updates.
+    # Majors to skip for now. This does not affect security updates.
     ignore:
-      - dependency-name: '*'
+      # Plugins used by eslint-config-next do not support ESLint 10 yet.
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
+      # eslint-config-next needs TypeScript below 6.1.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      # Should match the Node version in .nvmrc, so upgrade them together.
+      - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'github-actions'
