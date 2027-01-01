@@ -1,0 +1,30 @@
+version: 2
+
+updates:
+  - package-ecosystem: 'npm' # Also covers Yarn
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    groups:
+      npm-minor-and-patch:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+      # Major security fixes are left out so each gets its own PR.
+      npm-security:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+    # Major upgrades are being done by hand in #21 and #26. Remove this block
+    # once both are merged. It does not affect security updates.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    groups:
+      github-actions:
+        patterns: ['*']
