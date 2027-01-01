@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Source_Code_Pro } from 'next/font/google';
 
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { SITE_URL } from '@/lib/site';
 
@@ -25,6 +26,7 @@ export default function RootLayout({
       <body>
         <main className="font-sans bg-dracula-darker">{children}</main>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
